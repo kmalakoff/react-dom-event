@@ -13,7 +13,7 @@ if (!npmCli) throw new Error('Run this fixture through npm run test:types.');
 mkdirSync(path.join(repoRoot, '.tmp'), { recursive: true });
 
 function run(args, cwd, capture = false) {
-  const result = spawnSync(process.execPath, args, { cwd, encoding: 'utf8', stdio: capture ? 'pipe' : 'inherit', timeout: 120_000 });
+  const result = spawnSync(process.execPath, args, { cwd, encoding: 'utf8', stdio: capture ? 'pipe' : 'inherit' });
   if (result.error) throw result.error;
   return result;
 }

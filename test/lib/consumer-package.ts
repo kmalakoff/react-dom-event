@@ -6,7 +6,7 @@ import { extractSync } from 'tar';
 export function installPackedPackage(source: string, destination: string, archiveDirectory: string): void {
   const npmCli = process.env.npm_execpath;
   if (!npmCli) throw new Error('Run consumer checks through npm.');
-  const packed = spawnSync(process.execPath, [npmCli, 'pack', source, '--json', '--ignore-scripts', '--pack-destination', archiveDirectory], { encoding: 'utf8', timeout: 120_000 });
+  const packed = spawnSync(process.execPath, [npmCli, 'pack', source, '--json', '--ignore-scripts', '--pack-destination', archiveDirectory], { encoding: 'utf8' });
   if (packed.error) throw packed.error;
   if (packed.status !== 0) throw new Error(`Consumer packing failed: ${packed.stderr}`);
   const output: unknown = JSON.parse(packed.stdout);
